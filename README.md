@@ -1,7 +1,7 @@
 # huyla1903.github.io
 
 Personal CV site of La Gia Huy, Motion Graphics Team Manager in Ho Chi Minh City.
-Live at <https://huyla1903.github.io>.
+Live at <https://lagiahuy.com> (custom domain set in `CNAME`; also reachable via huyla1903.github.io).
 
 ## Files
 
