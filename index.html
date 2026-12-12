@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Gia Huy — Motion Graphics</title>
+<meta name="description" content="La Gia Huy — Motion Graphics Team Manager in Ho Chi Minh City. Motion design, editing and the tools that speed them up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F4F2EE;
+    --card: #FBFAF8;
+    --ink: #1C1C1B;
+    --ink-2: #4A4945;
+    --muted: #8B8983;
+    --rule: #DAD7D0;
+    --accent: #B0613F;          /* one warm clay accent */
+    --sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+    --mono: "DM Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 300 15px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); transition: border-color .2s, color .2s; }
+  a:hover { color: var(--accent); border-color: var(--accent); }
+  ul { list-style: none; }
+  strong, b { font-weight: 500; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 72px 48px 96px; }
+
+  /* ---------- Header ---------- */
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 96px; }
+  .mark { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .mark i { font-style: normal; color: var(--accent); }
+  .btn {
+    font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+    color: var(--ink); background: none; border: 1px solid var(--ink); border-radius: 999px;
+    padding: 10px 18px; cursor: pointer; transition: background .2s, color .2s;
+    display: inline-block; text-decoration: none;
+  }
+  .btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .hero { display: grid; grid-template-columns: 1fr 260px; gap: 48px; align-items: end; padding-bottom: 48px; border-bottom: 1px solid var(--ink); }
+  .hero h1 { font-weight: 300; font-size: clamp(56px, 9vw, 112px); line-height: .92; letter-spacing: -.035em; }
+  .hero h1 span { display: block; }
+  .hero h1 .dot { display: inline; color: var(--accent); }
+  .role { margin-top: 28px; font-size: 20px; font-weight: 400; letter-spacing: -.01em; }
+  .role em { font-style: normal; color: var(--muted); }
+  .contact { font: 400 13px/1.9 var(--mono); color: var(--ink-2); }
+  .contact dt { color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-top: 8px; line-height: 1.4; }
+  .contact dt:first-child { margin-top: 0; }
+  .contact dd a { border: 0; }
+
+  /* ---------- Layout ---------- */
+  .grid { display: grid; grid-template-columns: 220px 1fr; gap: 0 72px; }
+  .block { padding: 56px 0; border-bottom: 1px solid var(--rule); display: contents; }
+  .label {
+    padding-top: 56px; border-top: 1px solid var(--rule);
+    font: 500 11px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  }
+  .label b { display: block; color: var(--accent); font-weight: 500; margin-bottom: 6px; }
+  .body { padding: 56px 0; border-top: 1px solid var(--rule); }
+  .grid > .label:first-child, .grid > .label:first-child + .body { border-top: 0; }
+
+  .lede { font-size: 24px; line-height: 1.45; font-weight: 300; letter-spacing: -.015em; max-width: 30em; }
+  .lede + p { margin-top: 20px; color: var(--ink-2); max-width: 40em; }
+
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+  .facts div { border-top: 1px solid var(--ink); padding-top: 14px; }
+  .facts b { display: block; font-size: 40px; font-weight: 300; letter-spacing: -.03em; line-height: 1; }
+  .facts span { font: 400 12px/1.4 var(--mono); color: var(--muted); }
+
+  /* ---------- Timeline ---------- */
+  .job { position: relative; padding-left: 28px; padding-bottom: 40px; }
+  .job:last-child { padding-bottom: 0; }
+  .job::before { content: ""; position: absolute; left: 4px; top: 12px; bottom: -8px; width: 1px; background: var(--rule); }
+  .job:last-child::before { display: none; }
+  .job::after { /* keyframe marker */
+    content: ""; position: absolute; left: 0; top: 7px; width: 9px; height: 9px;
+    background: var(--paper); border: 1px solid var(--ink); transform: rotate(45deg);
+  }
+  .job.now::after { background: var(--accent); border-color: var(--accent); }
+  .job h3 { font-size: 19px; font-weight: 500; letter-spacing: -.01em; line-height: 1.3; }
+  .job h3 small { font-weight: 300; color: var(--muted); font-size: 15px; }
+  .when { font: 400 12px/1.6 var(--mono); color: var(--muted); letter-spacing: .02em; }
+  .job p, .job li { color: var(--ink-2); }
+  .job p { margin-top: 10px; max-width: 42em; }
+
+  .steps { margin: 16px 0 4px; display: grid; gap: 2px; }
+  .steps li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; font-size: 14.5px; }
+  .steps li .when { line-height: 1.75; }
+  .steps li:first-child { color: var(--ink); font-weight: 400; }
+
+  .points { margin-top: 14px; display: grid; gap: 6px; max-width: 44em; }
+  .points li { position: relative; padding-left: 18px; }
+  .points li::before { content: ""; position: absolute; left: 0; top: .78em; width: 8px; height: 1px; background: var(--accent); }
+
+  /* compact list (earlier work, freelance, education) */
+  .rows li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--rule); }
+  .rows li:first-child { border-top: 0; padding-top: 0; }
+  .rows .t { font-weight: 400; color: var(--ink); }
+  .rows .d { color: var(--ink-2); font-size: 14px; }
+  .rows .d a { border-color: transparent; }
+  .rows .d a:hover { border-color: var(--accent); }
+
+  .sub { font: 500 11px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 40px 0 16px; }
+  .sub:first-child { margin-top: 0; }
+  .split { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; }
+  .rows.tight li { grid-template-columns: 100px 1fr; }
+
+  /* ---------- Skills ---------- */
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .cols h4 { font: 500 11px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .cols li { padding: 4px 0; color: var(--ink-2); }
+
+  .tools { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .tool { background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 20px 22px; transition: border-color .2s, transform .3s; }
+  a.tool { display: block; color: inherit; }
+  a.tool:hover { color: inherit; }
+  a.tool:hover h4 span { color: var(--accent); }
+  .tool:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .tool h4 { font-size: 16px; font-weight: 500; display: flex; justify-content: space-between; gap: 12px; }
+  .tool h4 span { font: 400 11px/2 var(--mono); color: var(--muted); }
+  .tool p { margin-top: 6px; font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+
+  .foot { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--ink); display: flex; justify-content: space-between; font: 400 12px/1.6 var(--mono); color: var(--muted); }
+
+  /* ---------- Motion (web only) ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+    .hero h1 span { animation: rise 1s cubic-bezier(.2,.7,.2,1) both; }
+    .hero h1 span:nth-child(2) { animation-delay: .08s; }
+    .hero h1 .dot { animation: blink 2.4s steps(1) 1.2s infinite; }
+    @keyframes rise { from { opacity: 0; transform: translateY(.25em); } }
+    @keyframes blink { 50% { opacity: 0; } }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media screen and (max-width: 860px) {
+    .wrap { padding: 40px 24px 64px; }
+    .top { margin-bottom: 56px; }
+    .hero { grid-template-columns: 1fr; gap: 32px; }
+    .grid { grid-template-columns: 1fr; }
+    .label { padding-top: 40px; }
+    .body { padding: 16px 0 40px; border-top: 0; }
+    .lede { font-size: 20px; }
+    .cols, .tools, .split { grid-template-columns: 1fr; gap: 24px; }
+    .facts b { font-size: 32px; }
+    .steps li, .rows li { grid-template-columns: 1fr; gap: 0; }
+  }
+
+  /* ---------- Print: A4, two pages ---------- */
+  @page { size: A4; margin: 12mm 16mm 10mm; }
+  @media print {
+    :root { --paper: #fff; --card: #fff; }
+    body { font-size: 8.9pt; line-height: 1.45; background: #fff; }
+    .wrap { max-width: none; padding: 0; }
+    .no-print { display: none !important; }
+    .top { margin-bottom: 6mm; }
+    .hero { grid-template-columns: 1fr 58mm; gap: 8mm; padding-bottom: 5mm; }
+    .hero h1 { font-size: 38pt; }
+    .role { font-size: 13pt; margin-top: 4mm; }
+    .contact { font-size: 8pt; line-height: 1.6; }
+    .contact dt { margin-top: 1mm; }
+    .contact dt { font-size: 7pt; }
+    .grid { grid-template-columns: 38mm 1fr; gap: 0 9mm; }
+    .label, .body { padding-top: 3.5mm; }
+    .body { padding-bottom: 3.5mm; }
+    .label { font-size: 7pt; }
+    .lede { font-size: 11.5pt; }
+    .lede + p { margin-top: 3mm; }
+    .facts { margin-top: 5mm; gap: 5mm; }
+    .facts b { font-size: 18pt; }
+    .facts span { font-size: 7.5pt; }
+    .job { padding-bottom: 3mm; }
+    .job h3, .job > .when { break-after: avoid; }
+    .earlier { break-before: page; }
+    .job h3 { font-size: 11pt; }
+    .job h3 small { font-size: 9pt; }
+    .when { font-size: 7.6pt; }
+    .steps li, .rows li { grid-template-columns: 34mm 1fr; gap: 3mm; }
+    .steps li { font-size: 9pt; }
+    .points { margin-top: 2.5mm; gap: 1mm; }
+    .rows li { padding: 1.5mm 0; break-inside: avoid; }
+    .rows .d { font-size: 8.8pt; }
+    .sub { font-size: 7pt; margin: 5mm 0 2.5mm; }
+    .cols { gap: 6mm; }
+    .cols h4 { font-size: 7pt; margin-bottom: 1.5mm; }
+    .cols li { padding: .6mm 0; }
+    .tools { gap: 3mm; }
+    .tool { padding: 2.2mm 3.5mm; break-inside: avoid; }
+    .split { gap: 6mm; }
+    .rows.tight li { grid-template-columns: 20mm 1fr; }
+    .tool h4 { font-size: 9.5pt; }
+    .tool h4 span { font-size: 7pt; }
+    .tool p { font-size: 8.4pt; margin-top: 1mm; }
+    .foot { display: none; }
+    a { border: 0; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    *, .hero h1 span { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ===================== HEADER ===================== -->
+  <div class="top">
+    <span class="mark">La Gia Huy <i>/</i> Curriculum Vitae <i>/</i> 2026</span>
+    <a class="btn no-print" href="LaGiaHuy_CV.pdf" download="LaGiaHuy_CV.pdf">Download PDF</a>
+  </div>
+
+  <header class="hero">
+    <div>
+      <h1><span>La Gia</span><span>Huy<span class="dot">.</span></span></h1>
+      <p class="role">Motion Graphics Team Manager <em>— motion, edit &amp; the tools in between</em></p>
+    </div>
+    <dl class="contact">
+      <dt>Based in</dt><dd>Ho Chi Minh City, Vietnam</dd>
+      <dt>Email</dt><dd><a href="mailto:lagiahuy@me.com">lagiahuy@me.com</a></dd>
+      <!-- phone: added only to the PDF by build_pdf.py -->
+      <dt>Online</dt><dd><a href="https://github.com/huyla1903">github.com/huyla1903</a></dd>
+    </dl>
+  </header>
+
+  <div class="grid">
+
+    <!-- ===================== PROFILE ===================== -->
+    <div class="label reveal"><b>01</b>Profile</div>
+    <div class="body reveal">
+      <p class="lede">I make things move — and then I make the making faster. Fourteen years behind the camera, in the edit and in After Effects, now leading the motion graphics team at Spring&nbsp;CC.</p>
+      <p>I started as a volunteer photographer and camera operator, learned to cut on web series and music videos, and found my home in motion design. Along the way I began writing scripts and extensions for After Effects, Premiere and Illustrator, so the repetitive parts of production take minutes instead of hours and the team's time goes into the craft. I like calm, clear systems, clean files and work that feels simple because the hard part was done properly.</p>
+      <div class="facts">
+        <div><b>14</b><span>years in production</span></div>
+        <div><b>8</b><span>years at Spring CC</span></div>
+        <div><b>10+</b><span>in-house tools built</span></div>
+      </div>
+    </div>
+
+    <!-- ===================== EXPERIENCE ===================== -->
+    <div class="label reveal"><b>02</b>Experience</div>
+    <div class="body">
+      <div class="job now reveal">
+        <h3>Spring CC <small>— Ho Chi Minh City</small></h3>
+        <div class="when">Dec 2018 — Present</div>
+        <ul class="steps">
+          <li><span class="when">Jul 2026 — Present</span><span>Motion Graphics Team Manager</span></li>
+          <li><span class="when">Jul 2022 — Jun 2026</span><span>Senior Motion Graphics Artist</span></li>
+          <li><span class="when">Dec 2018 — Jul 2022</span><span>Motion Graphics Artist</span></li>
+        </ul>
+        <ul class="points">
+          <li>Lead the motion graphics team: planning workload, reviewing work before delivery and growing the artists on the team.</li>
+          <li>Design, animate and adapt motion content for international brand campaigns across social, digital and banner formats.</li>
+          <li>Built the team's in-house tooling — After Effects and Premiere extensions, an InDesign-to-Illustrator converter and a banner GIF exporter — to automate repetitive production chores.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <h3>SunSea Production</h3>
+        <div class="when">Mar 2018 — Sep 2018</div>
+        <p>Motion Designer, Video Editor and Production Assistant on commercial video work, from set to final export.</p>
+      </div>
+
+      <div class="job reveal">
+        <h3>Pháp Luật TP.HCM <small>— Ho Chi Minh City Law Newspaper</small></h3>
+        <div class="when">Nov 2016 — Feb 2018</div>
+        <p>Camera Operator and Film Editor for the paper's online video shows: <a href="https://www.youtube.com/playlist?list=PLV9opa66JZ3NtHQWMu4LXN-2CYJF3_yy7">Luật &amp; Cuộc Sống</a> (Law &amp; Life), <a href="https://www.youtube.com/playlist?list=PLV9opa66JZ3PIm2jX9ufwTnOFf3ACi8Y9">Mẹo Hay Dễ Làm</a> (Easy Tips), <a href="https://www.youtube.com/playlist?list=PLV9opa66JZ3MX5Vqi3C-4Sn1ldsp1h5H5">Công Nghệ Trong Tầm Tay</a> (Tech at Hand) and Vui Độc Lạ.</p>
+      </div>
+
+      <div class="job earlier reveal">
+        <h3>Earlier</h3>
+        <div class="when">2012 — 2016</div>
+        <ul class="rows" style="margin-top:14px">
+          <li><span class="when">Apr — Oct 2016</span><span class="d"><span class="t">Bela Studio</span> · Editor. Viral and wedding videos</span></li>
+          <li><span class="when">Oct — Dec 2015</span><span class="d"><span class="t">DFM — Doan Gia Film Magic</span> · Producer, Production Assistant. <a href="https://youtu.be/z47RR_Zulf8">Fami Kid music clip</a>, Samsung Galaxy A virals (<a href="https://youtu.be/mppXlfi1X9g">1</a>, <a href="https://youtu.be/cQxCEsu0SrE">2</a>)</span></li>
+          <li><span class="when">Dec 2014 — Feb 2015</span><span class="d"><span class="t">Digipost Vietnam</span> · Motion Design Intern. <a href="https://www.youtube.com/watch?v=Buyk9PnTHeo&amp;list=PLUEnbZBUkpyrpuKxBDR4-kH8FtVuGovHZ">Toàn Tốt series</a></span></li>
+          <li><span class="when">Dec 2012 — Jan 2015</span><span class="d"><span class="t">Coong Cụ</span> · Media Producer for the <a href="https://www.youtube.com/user/coongcu">YouTube channel</a></span></li>
+          <li><span class="when">Jun 2012 — Mar 2013</span><span class="d"><span class="t">GÓC Media</span> · Camera Operator. Short films <a href="https://youtu.be/xJnwh7tJilo">Stolen</a> and <a href="https://youtu.be/YUt97OEteSQ">Invisible Wings</a></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===================== FREELANCE ===================== -->
+    <div class="label reveal"><b>03</b>Selected freelance</div>
+    <div class="body reveal">
+      <ul class="rows">
+        <li><span class="when">Music video</span><span class="d"><span class="t">Tăng Phúc</span> · Film &amp; VFX editor — <a href="https://youtu.be/AtroPeOGxJI">Real Love</a> MV and <a href="https://youtu.be/gldmQFjMB_4">short film</a>; VFX editor — <a href="https://youtu.be/aymkw391NuY">Cá Chưa Cắn Câu</a></span></li>
+        <li><span class="when">Lyric videos</span><span class="d"><span class="t">Hamlet Trương, Tăng Phúc</span> · Editor — <a href="https://youtu.be/BTZSidWNEig">Nắng Ơi Đừng Buồn</a>, <a href="https://youtu.be/Qp7e5TApgow">Người Trong Đau Khổ Vẫn Cười</a>, <a href="https://youtu.be/0xf6GAyFViY">Có Một Ai Đó Đã Đổi Thay</a>, <a href="https://youtu.be/KYWk3zqAp10">Mình Dừng Lại Nhé</a>, <a href="https://youtu.be/WazrRIkA_Yg">Hôm Nay Người Ta Nói Chia Tay</a>, <a href="https://youtu.be/YLfjdbTul3Q">Chiều Mưa Hôm Ấy</a></span></li>
+        <li><span class="when">Web series</span><span class="d"><span class="t">Mùa Hạ Mang Tên Em</span> · Assistant Director, PA &amp; Editor on <a href="https://youtu.be/d7SLCUQJv-E">season 1</a>; Editor on <a href="https://youtu.be/JzCRPfYB2ag">season 2</a></span></li>
+        <li><span class="when">Brand viral</span><span class="d"><span class="t">WOM, Knorr</span> · Motion Designer — <a href="https://youtu.be/7BgFnKVCACk">WOM viral</a>, Knorr viral</span></li>
+      </ul>
+    </div>
+
+    <!-- ===================== TOOLS ===================== -->
+    <div class="label reveal"><b>04</b>Tools I've built</div>
+    <div class="body reveal">
+      <div class="tools">
+        <a class="tool" href="https://github.com/huyla1903/MotionToolkit"><h4>MotionToolkit <span>After Effects ↗</span></h4><p>One dockable panel for layout, adapt, text and render tools.</p></a>
+        <a class="tool" href="https://github.com/huyla1903/EditToolkit"><h4>EditToolkit <span>Premiere Pro ↗</span></h4><p>CEP + UXP panels: find uses, cleanup, rename, duplicate sequence, render.</p></a>
+        <a class="tool" href="https://github.com/huyla1903/indd2ai"><h4>indd2ai <span>Illustrator ↗</span></h4><p>InDesign/PDF → Illustrator, storyboard splitter.</p></a>
+        <a class="tool" href="https://github.com/huyla1903/video2gif"><h4>video2gif <span>Python · ffmpeg ↗</span></h4><p>Full-res banner GIFs under a size limit.</p></a>
+      </div>
+    </div>
+
+    <!-- ===================== OFF THE CLOCK (web only) ===================== -->
+    <div class="label no-print reveal"><b>+</b>Off the clock</div>
+    <div class="body no-print reveal">
+      <div class="tools">
+        <a class="tool" href="https://huyla1903.github.io/Scaledex/"><h4>Scaledex <span>PWA · Obsidian ↗</span></h4><p>A dex of Bandai Pokémon Scale World figures: releases, prices, owned and wishlist.</p></a>
+        <a class="tool" href="https://huyla1903.github.io/Plantdex/"><h4>Plantdex <span>Web app ↗</span></h4><p>A dex of the LEGO Botanicals planter-buddy sets, with gallery and booklet stories.</p></a>
+      </div>
+    </div>
+
+    <!-- ===================== SKILLS ===================== -->
+    <div class="label reveal"><b>05</b>Skills</div>
+    <div class="body reveal">
+      <div class="cols">
+        <div><h4>Craft</h4><ul><li>Motion design &amp; animation</li><li>Video &amp; film editing</li><li>VFX &amp; compositing</li><li>Camera &amp; photography</li></ul></div>
+        <div><h4>Lead</h4><ul><li>Team management</li><li>Review &amp; quality control</li><li>Production pipelines</li><li>Workflow automation</li></ul></div>
+        <div><h4>Software</h4><ul><li>After Effects, Premiere Pro</li><li>Illustrator, Photoshop, InDesign</li><li>ExtendScript, JavaScript, Python</li><li>HTML/CSS, ffmpeg</li></ul></div>
+      </div>
+    </div>
+
+    <!-- ===================== EDUCATION ===================== -->
+    <div class="label reveal"><b>06</b>Education &amp; more</div>
+    <div class="body reveal">
+      <ul class="rows">
+        <li><span class="when">2013 — 2015</span><span class="d"><span class="t">Limkokwing University of Creative Technology</span><br>BA (Hons) Creative Multimedia, Faculty of Creative Technology · CGPA 3.77</span></li>
+        <li><span class="when">2010 — 2012</span><span class="d"><span class="t">FPT Arena Multimedia</span><br>Multimedia diploma · Graduated with Distinction</span></li>
+      </ul>
+      <div class="split">
+        <div>
+          <p class="sub">Volunteering</p>
+          <ul class="rows tight">
+            <li><span class="when">2012 — 2014</span><span class="d"><span class="t">VietAbroader</span> · Photographer at four conferences</span></li>
+            <li><span class="when">Jul 2012</span><span class="d"><span class="t">TOUCH</span> · Photographer, FLY Camp</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="sub">Languages</p>
+          <ul class="rows tight">
+            <li><span class="when">Vietnamese</span><span class="d">Native</span></li>
+            <li><span class="when">English</span><span class="d">Professional</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="foot">
+    <span>La Gia Huy — Ho Chi Minh City</span>
+    <span>Updated December 2026</span>
+  </footer>
+</main>
+
+<script>
+  // Fade sections in as they enter the viewport (web only; print and reduced-motion show everything).
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+    window.addEventListener('beforeprint', function () { els.forEach(function (e) { e.classList.add('in'); }); });
+  })();
+</script>
+</body>
+</html>

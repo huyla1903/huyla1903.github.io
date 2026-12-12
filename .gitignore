@@ -1,0 +1,13 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build leftovers
+_build_*.html
+
+# Secrets (none should live here)
+*.env
+.env*
+*.session
+cookies*.txt
