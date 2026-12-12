@@ -9,6 +9,7 @@ Live at <https://lagiahuy.com> (custom domain set in `CNAME`; also reachable via
 |---|---|
 | `index.html` | The CV page: responsive on screen, prints to A4 |
 | `LaGiaHuy_CV.pdf` | The 2-page PDF behind the "Download PDF" button |
+| `favicon.ico`, `apple-touch-icon.png`, `icons/`, `site.webmanifest` | Tab icon, home-screen/app icons and link-preview image (`icons/og-image.png`), made from the HUY LA logo in `../logo/` |
 
 ## Updating
 
